@@ -42,8 +42,7 @@ impl Words {
     pub fn random(& self) -> String {
         let count = self.words.len();
         let index = rand::rng().random_range(0..count);
-        self.words[index].to_string();
-        String::from("test")
+        self.words[index].to_string()
     }
 }
 

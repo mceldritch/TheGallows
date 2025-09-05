@@ -4,7 +4,6 @@
 /// Date: 2024-01-01
 /// Purpose: Game state for hangman logic.
 /// ===========================================================================
-
 pub enum GuessState {
     Correct,
     Incorrect,
@@ -93,11 +92,11 @@ impl Game {
     }
 
     pub fn validate(& self, letter: char) -> bool {
-        !self.target.find(letter).is_none()
+        self.target.find(letter).is_some()
     }
 
     pub fn already_guessed(& self, letter: char) -> bool {
-        !self.guessed.find(letter).is_none()
+        self.guessed.find(letter).is_some()
     }
 
     pub fn input_is_command(& self) -> bool {
