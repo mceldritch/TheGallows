@@ -2,7 +2,7 @@
 /// File: show.rs
 /// Author: mceldritch@gmail.com
 /// Date: 2024-01-01
-/// Purpose: complete program for a terminal based game of Hangman.
+/// Purpose: Handling the visual aspects of the game.
 /// ============================================================================
 use std::io::{self, Write};
 
@@ -154,8 +154,8 @@ pub fn history(guessed:&str, correct:&str) {
     correct_chars.sort();
     let sorted_guesses: String = guessed_chars.into_iter().collect();
     let sorted_correct: String = correct_chars.into_iter().collect();
-	println!("Guesses: {}", sorted_guesses);
-	println!("Correct: {}", sorted_correct);
+	println!("Guessed letters: {}", sorted_guesses);
+	println!("Correct letters: {}", sorted_correct);
 }
 
 // =============================================================================
@@ -195,7 +195,7 @@ pub fn incorrect_guess() {
 // =============================================================================
 
 pub fn already_guessed() {
-	println!("You've already guess that letter. You lose a turn.");
+	println!("You've already guess that letter. Try again.");
 }
 
 // =============================================================================

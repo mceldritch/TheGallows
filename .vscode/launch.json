@@ -7,15 +7,15 @@
         {
             "type": "lldb",
             "request": "launch",
-            "name": "Debug executable 'GallowsPoleRust'",
+            "name": "Debug executable 'TheGallows'",
             "cargo": {
                 "args": [
                     "build",
-                    "--bin=GallowsPoleRust",
-                    "--package=GallowsPoleRust"
+                    "--bin=TheGallows",
+                    "--package=TheGallows"
                 ],
                 "filter": {
-                    "name": "GallowsPoleRust",
+                    "name": "TheGallows",
                     "kind": "bin"
                 }
             },
@@ -25,16 +25,16 @@
         {
             "type": "lldb",
             "request": "launch",
-            "name": "Debug unit tests in executable 'GallowsPoleRust'",
+            "name": "Debug unit tests in executable 'TheGallows'",
             "cargo": {
                 "args": [
                     "test",
                     "--no-run",
-                    "--bin=GallowsPoleRust",
-                    "--package=GallowsPoleRust"
+                    "--bin=TheGallows",
+                    "--package=TheGallows"
                 ],
                 "filter": {
-                    "name": "GallowsPoleRust",
+                    "name": "TheGallows",
                     "kind": "bin"
                 }
             },

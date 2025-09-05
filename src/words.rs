@@ -2,7 +2,7 @@
 /// File: show.rs
 /// Author: mceldritch@gmail.com
 /// Date: 2024-01-01
-/// Purpose: complete program for a terminal based game of Hangman.
+/// Purpose: Loads a dictionary of challenging words.
 /// ============================================================================
 use std::fs::read_to_string;
 use rand::Rng;

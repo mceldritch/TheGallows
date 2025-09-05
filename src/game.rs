@@ -2,13 +2,14 @@
 /// File: show.rs
 /// Author: mceldritch@gmail.com
 /// Date: 2024-01-01
-/// Purpose: complete program for a terminal based game of Hangman.
+/// Purpose: Game state for hangman logic.
 /// ===========================================================================
 
 pub enum GuessState {
     Correct,
     Incorrect,
-    AlreadyGuessed
+    AlreadyGuessed,
+    InvalidInput,
 }
 
 // =============================================================================
@@ -92,11 +93,11 @@ impl Game {
     }
 
     pub fn validate(& self, letter: char) -> bool {
-        self.target.find(letter).is_none()
+        !self.target.find(letter).is_none()
     }
 
     pub fn already_guessed(& self, letter: char) -> bool {
-        self.guessed.find(letter).is_none()
+        !self.guessed.find(letter).is_none()
     }
 
     pub fn input_is_command(& self) -> bool {
@@ -148,6 +149,10 @@ impl Game {
     }
 
     pub fn handle_guess(& mut self) -> GuessState {
+        if !self.input.chars().all(char::is_alphabetic) {
+            return GuessState::InvalidInput;
+        }
+
         let letter:char = self.input.chars().next().unwrap();
 
         let result;

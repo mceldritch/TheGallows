@@ -2,7 +2,7 @@
 /// File: main.rs
 /// Author: mceldritch@gmail.com
 /// Date: 2024-01-01
-/// Purpose: complete program for a terminal based game of Hangman.
+/// Purpose: control flow for a game of Hangman.
 /// ============================================================================
 use std::io;
 
@@ -84,7 +84,9 @@ fn main() {
             GameState::Invalid => {
                 show::color(show::ANSICODE_RED);
                 show::invalid_input(&game.input);
-                show::color(show::ANSICODE_WHITE);
+                show::color(show::ANSICODE_WHITE);                
+                show::blanks(&game.target, &game.correct);
+                show::history(&game.guessed, &game.correct);
                 show::prompt(game.remaining());
                 // NOTE: let this fall through to the next input.
             },
@@ -148,6 +150,10 @@ fn main() {
         // single letter is the case that remains.
         let guess_state = game.handle_guess();
         match guess_state {
+            GuessState::InvalidInput =>   { 
+                game.set_state(GameState::Invalid);
+                continue;    
+            },
             GuessState::AlreadyGuessed => { show::already_guessed(); },
             GuessState::Incorrect =>      { show::incorrect_guess(); },
             GuessState::Correct =>        { show::correct_guess();   },
